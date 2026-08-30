@@ -1,0 +1,4 @@
+interface:
+  display_name: "Cycling Route Publisher"
+  short_description: "Plan and publish coffee-first cycling routes"
+  default_prompt: "Use $cycling-route-publisher to create a verified, shareable cycling route with GPX downloads, maps, stops, weather, hazards, and practical ride notes."

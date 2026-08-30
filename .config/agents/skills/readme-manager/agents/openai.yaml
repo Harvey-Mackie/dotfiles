@@ -1,0 +1,4 @@
+interface:
+  display_name: "README Manager"
+  short_description: "Audit and improve repository README files"
+  default_prompt: "Use $readme-manager to audit this repository's README and improve it using evidence from the codebase."

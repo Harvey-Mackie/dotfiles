@@ -1,6 +1,6 @@
 ---
-name: writing-readme-documents 
-description: analysing repositories and creating concise readme documents as a result 
+name: readme-manager
+description: Analyse a repository, score its README against a fixed rubric, and create or improve concise README documentation grounded in the codebase.
 ---
 
 # README Document Skill 
