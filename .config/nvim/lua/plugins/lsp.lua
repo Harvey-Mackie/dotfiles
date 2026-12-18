@@ -10,17 +10,22 @@ return {
       local lspconfig = require("lspconfig")
       local mason_lspconfig = require("mason-lspconfig")
 
-      -- Ensure the following LSP servers are installed
+      -- Ensure the following LSP servers are installed (jdtls disabled in favor of intellij-lsp.nvim)
       mason_lspconfig.setup({
-        ensure_installed = { "pyright", "bashls", "sumneko_lua", "jdtls", "yamlls", "jsonls" },
+        ensure_installed = { "pyright", "bashls", "sumneko_lua", "yamlls", "jsonls" },
       })
 
       -- LSP settings for each server
-      local servers = { "pyright", "bashls", "sumneko_lua", "jdtls", "yamlls", "jsonls" }
+      local ok_cmp, cmp_nvim_lsp = pcall(require, "cmp_nvim_lsp")
+      local capabilities = ok_cmp and cmp_nvim_lsp.default_capabilities()
+        or vim.lsp.protocol.make_client_capabilities()
+      local servers = { "pyright", "bashls", "sumneko_lua", "yamlls", "jsonls" }
       for _, server in ipairs(servers) do
-        lspconfig[server].setup({
-          capabilities = require("cmp_nvim_lsp").default_capabilities(),
-        })
+        if lspconfig[server] and type(lspconfig[server].setup) == "function" then
+          lspconfig[server].setup({
+            capabilities = capabilities,
+          })
+        end
       end
     end,
   },
